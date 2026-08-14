@@ -20,9 +20,9 @@
     $db = $dbInstance->getConnection();
 
 	$company = $db->query("SELECT * FROM companies WHERE id = '2'")->fetch(PDO::FETCH_ASSOC);
-	$companyPriceList = guvenlik($company['price_list']);
-    $companyDolar = guvenlik($company['dolar']);
-    $companyLme = guvenlik($company['lme']);
+	$companyPriceList = guvenlik($company['price_list'] ?? '');
+    $companyDolar = guvenlik($company['dolar'] ?? '');
+    $companyLme = guvenlik($company['lme'] ?? '');
 
     if(isLoggedIn() === true){
 		$userSessionId = $_SESSION['user_id'];
@@ -48,13 +48,15 @@
             'buying_price','factory','quote','order','editing','transaction','stock_flow','selling_price',
             'total_view','visit','shipment','piece','pallet','alkop','office','vehicle'
         ];
-        $userPermissionValues = explode(",", $user->permissions);
+        $userPermissionValues = explode(",", (string) ($user->permissions ?? ''));
+        $userPermissionValues = array_pad($userPermissionValues, count($userPermissionKeys), '0');
+        $userPermissionValues = array_slice($userPermissionValues, 0, count($userPermissionKeys));
         $user->permissions = (object) array_combine($userPermissionKeys, $userPermissionValues);
         $authUser->permissions = $user->permissions;
 
         $company = $db->query("SELECT * FROM companies WHERE id = '{$user->company_id}'")->fetch(PDO::FETCH_OBJ);
 
-        $companyPriceList = guvenlik($company->price_list);
+        $companyPriceList = guvenlik($company->price_list ?? '');
 
         if((time() - (60 * 60 * 24)) > $company->backup_time && $realUserType === '2'){
             $query = $db->prepare("UPDATE companies SET backup_time = ? WHERE id = ?");

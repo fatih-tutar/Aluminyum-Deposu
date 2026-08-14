@@ -18,14 +18,15 @@
 			$error = '<div class="alert alert-danger" role="alert">Kullanıcı adı kısmını boş bıraktınız.</div>';
 		}elseif(empty($sifre) === true){
 			$error = '<div class="alert alert-danger" role="alert">Şifre kısmını boş bıraktınız.</div>';
-		}elseif(giris($name,$sifreli) === false){
-			$error = '<div class="alert alert-danger" role="alert">Kullanıcı adı veya şifreyi yanlış girdiniz.</div>';
-		}elseif(pasifmi($name) == '1'){
-			$error = '<div class="alert alert-danger" role="alert">Üyeliğiniz pasifleştirilmiştir.</div>';
 		}else{
-			if (is_numeric(giris($name,$sifreli)) === true) {
-				$_SESSION['user_id'] = giris($name,$sifreli);
-				header("Location: index.php");
+			$loginUserId = giris($name, $sifreli);
+			if ($loginUserId === false) {
+				$error = '<div class="alert alert-danger" role="alert">Kullanıcı adı veya şifreyi yanlış girdiniz.</div>';
+			}elseif(pasifmi($name) == '1'){
+				$error = '<div class="alert alert-danger" role="alert">Üyeliğiniz pasifleştirilmiştir.</div>';
+			}else{
+				$_SESSION['user_id'] = $loginUserId;
+				header("Location:/");
 				exit();
 			}
 		}

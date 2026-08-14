@@ -183,7 +183,7 @@
 			}else{
 				$query = $db->prepare("UPDATE users SET name = ?, email = ?, title = ?, phone = ?, phone_2 = ?, hire_date = ?, address = ?, photo = ?, identity_card = ?, application_form = ?, residence_certificate = ?, health_report = ? WHERE id = ?");
 				$guncelle = $query->execute(array($name, $email, $title, $phone, $phone_2, $hireDate, $address, $upload_file, $nufuscuzdani, $isbasvuruformu, $ikametgahbelgesi, $saglikraporu, $profil_id));
-				header("Location:/profil/".$profil_id."&guncellendi");
+				header("Location:/profil/".$profil_id."?guncellendi");
 				exit();
 			}
 		}
@@ -216,7 +216,7 @@
 
 				$guncelle = $query->execute(array($md5lisifre,$user->id));
 
-				header("Location:/profil/".$user->id."&guncellendi");
+				header("Location:/profil/".$user->id."?guncellendi");
 
 				exit();
 

@@ -516,12 +516,22 @@ function uppercase_tr($string){
 }
 
 function explodeEachChar($x) {
-    $c = array();
-    while (strlen($x) > 0) {
-        $c[] = substr($x,0,1);
-        $x = substr($x,1);
+    if ($x === '' || $x === null) {
+        return [];
     }
-    return $c;
+    $chars = [];
+    if (function_exists('mb_strlen') && function_exists('mb_substr')) {
+        $length = mb_strlen($x, 'UTF-8');
+        for ($i = 0; $i < $length; $i++) {
+            $chars[] = mb_substr($x, $i, 1, 'UTF-8');
+        }
+        return $chars;
+    }
+    while (strlen($x) > 0) {
+        $chars[] = substr($x, 0, 1);
+        $x = substr($x, 1);
+    }
+    return $chars;
 }
 
 function bosluk_sil($string)
@@ -533,12 +543,15 @@ function bosluk_sil($string)
 
 function guvenlik($veri){
     global $db;
-    $veri = bosluk_sil($veri);
+    $veri = bosluk_sil((string) $veri);
     $veri_patlat = explodeEachChar($veri);
+    $alfabedizi = "abcçdefgğhıijklmnoöqprsştuüvwxyzwqABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZWQ0123456789.,_-:/\@<>*# ";
     foreach($veri_patlat as $key => $value)
     {
-        $alfabedizi = "abcçdefgğhıijklmnoöqprsştuüvwxyzwqABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZWQ0123456789.,_-:/\@<>*# ";
-        if (!preg_match("/[" . preg_quote($value, '/') . "]/i", $alfabedizi)) {
+        if ($value === '') {
+            continue;
+        }
+        if (!preg_match("/[" . preg_quote($value, '/') . "]/iu", $alfabedizi)) {
             unset($veri_patlat[$key]);
         }
     }
@@ -549,18 +562,14 @@ function guvenlik($veri){
 
 function giris($name, $sifre){
     global $db;
-    $query = $db->query("SELECT * FROM users WHERE name = '{$name}'")->fetch(PDO::FETCH_ASSOC);
-    if($query && isset($query['id'])) {
-        $userId = $query['id'];
+    $userId = false;
+    $stmt = $db->prepare("SELECT id FROM users WHERE name = ? AND password = ? AND is_deleted = '0' LIMIT 1");
+    $stmt->execute([$name, $sifre]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($row && isset($row['id'])) {
+        $userId = (int) $row['id'];
     }
-    $sorgu = $db->prepare("SELECT COUNT(*) FROM users WHERE name = '{$name}' AND password = '{$sifre}'");
-    $sorgu->execute();
-    $say = $sorgu->fetchColumn();
-    if ($say == '0') {
-        return false;
-    }else{
-        return $userId;
-    }
+    return $userId !== false ? $userId : false;
 }
 
 function isLoggedIn(){
@@ -570,8 +579,8 @@ function isLoggedIn(){
 
 function pasifmi($name){
     global $db;
-    $sorgu = $db->prepare("SELECT COUNT(*) FROM users WHERE name = '{$name}' AND is_passive = '1'");
-    $sorgu->execute();
+    $sorgu = $db->prepare("SELECT COUNT(*) FROM users WHERE name = ? AND is_passive = '1'");
+    $sorgu->execute([$name]);
     $say = $sorgu->fetchColumn();
     return ($say == '0') ? '0' : '1';
 }

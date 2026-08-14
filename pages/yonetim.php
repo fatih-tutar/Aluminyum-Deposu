@@ -81,15 +81,15 @@
 
                 $email = guvenlik($_POST['email']);
 
-                $password = "81dc9bdb52d04dc20036dbd8313ed055";
+                $password = md5('1234');
 
-                $yeni_uye_yetki = "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0";
+                $yeni_uye_yetki = "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0";
 
                 if (empty($name)) {
 
                     $error = '<div class="alert alert-danger" style="text-align:center; font-weight:bolder;">Kullanıcı adı kısmını boş bıraktınız.</div>';
 
-                }elseif (checkUserById($name) == '1') {
+                }elseif (checkUserByName($name) == '1') {
 
                     $error = '<div class="alert alert-danger" style="text-align:center; font-weight:bolder;">Bu kullanıcı adı kullanılıyor.</div>';
 
