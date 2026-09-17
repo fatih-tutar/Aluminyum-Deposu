@@ -97,6 +97,18 @@
 				color: black;
 				margin-bottom: 5px;
 			}
+			.invoiced-list-icon {
+				position: absolute;
+				right: 10px;
+				top: 50%;
+				transform: translateY(-50%);
+				color: #000;
+				font-size: 18px;
+				line-height: 1;
+			}
+			.invoiced-list-icon:hover {
+				color: #fff;
+			}
 			.text-fiyat {
 				font-size: 17px; 
 				font-weight: bold;

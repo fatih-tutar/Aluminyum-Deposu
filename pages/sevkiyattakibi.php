@@ -475,8 +475,11 @@ $clients = $db->query("SELECT * FROM clients WHERE is_deleted = '0'")->fetchAll(
         ?>
     </div>
     <div class="col-md-4 col-12">
-        <div class="sevkCardGreen p-1" style="text-align:center; font-size:25px;">
+        <div class="sevkCardGreen p-1" style="text-align:center; font-size:25px; position:relative;">
             Faturası Kesilenler
+            <a href="/faturakesilenliste" target="_blank" title="Ürün listesini yazdır" class="invoiced-list-icon">
+                <i class="fas fa-print"></i>
+            </a>
         </div>
         <?php
         foreach($faturasiKesilenler as $faturasiKesilen){
