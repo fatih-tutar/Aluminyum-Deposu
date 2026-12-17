@@ -1,6 +1,6 @@
 <?php
 	require_once __DIR__.'/../config/init.php';
-	if($user->type == '0'){
+	if(!canPrepareQuote($user)){
 		header("Location:/");
 		exit();
 	}else{

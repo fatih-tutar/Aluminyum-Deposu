@@ -4,11 +4,17 @@
 		header("Location:/login");
 		exit();
 	}elseif (isLoggedIn()) {
-		if($authUser->type == '0'){
+		$quoteOnlyClientAccess = isQuoteOnlyUser($authUser);
+		if($authUser->type == '0' && !$quoteOnlyClientAccess){
 			header("Location:/");
 			exit();
 		}else{
             $isProfile = isset($_GET['id']) && is_numeric($_GET['id']);
+            if ($quoteOnlyClientAccess && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+                $quoteOnlyBack = $isProfile ? '/client/'.(int)$_GET['id'] : '/client';
+                header("Location:".$quoteOnlyBack);
+                exit();
+            }
             if($isProfile){
                 $clientId = guvenlik($_GET['id']);
 
@@ -190,7 +196,7 @@
                                 <input name="firma" id="firmainputu" type="text" class="form-control" autocomplete="off" placeholder="🔍  Firma Ara...">
                                 <ul class="list-group clientliveresult" id="firmasonuc" style="position: absolute; z-index: 1;"></ul>
                             </div>
-                            <?php if(!$isProfile){ ?>
+                            <?php if(!$isProfile && !$quoteOnlyClientAccess){ ?>
                                 <button class="btn btn-primary mb-2" onclick="openModal('form-div')">
                                     <i class="fas fa-plus me-2"></i>
                                     Yeni Firma
@@ -217,7 +223,7 @@
                                         <th>Firma</th>
                                         <th>Telefon</th>
                                         <th>E-posta</th>
-                                        <th>İşlemler</th>
+                                        <?php if(!$quoteOnlyClientAccess){ ?><th>İşlemler</th><?php } ?>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -234,6 +240,7 @@
                                         <td style="white-space: nowrap;">
                                             <?= $client->email ?>
                                         </td>
+                                        <?php if(!$quoteOnlyClientAccess){ ?>
                                         <td>
                                             <div class="d-flex">
                                                 <a onclick="openModal('edit-div-<?= $client->id ?>')">
@@ -259,6 +266,7 @@
                                                 </div>
                                             </div>
                                         </td>
+                                        <?php } ?>
                                     </tr>
                                 <?php endforeach; ?>
                                 </tbody>
@@ -294,6 +302,7 @@
                                     <a class="nav-link active" id="offer-tab" data-bs-toggle="tab" href="#offer" role="tab"
                                        aria-controls="offer" aria-selected="false">Teklifler</a>
                                 </li>
+                                <?php if(!$quoteOnlyClientAccess){ ?>
                                 <li class="nav-item">
                                     <a class="nav-link" id="custom-order-tab" data-bs-toggle="tab" href="#custom-order" role="tab"
                                        aria-controls="custom-order" aria-selected="false">Özel Siparişler</a>
@@ -302,6 +311,7 @@
                                     <a class="nav-link" id="mold-tab" data-bs-toggle="tab" href="#mold" role="tab"
                                        aria-controls="mold" aria-selected="true">Kalıplar</a>
                                 </li>
+                                <?php } ?>
                             </ul>
 
                             <!-- İçerik -->
@@ -373,7 +383,7 @@
                                                 <th>Kaydedilmiş Teklif Formları</th>
                                                 <th>Ürünler</th>
                                                 <th>Form</th>
-                                                <th>İşlemler</th>
+                                                <?php if(!$quoteOnlyClientAccess){ ?><th>İşlemler</th><?php } ?>
                                             </tr>
                                             </thead>
                                             <?php
@@ -443,6 +453,7 @@
                                                             </button>
                                                         </a>
                                                     </td>
+                                                    <?php if(!$quoteOnlyClientAccess){ ?>
                                                     <td>
                                                         <form action="" method="POST">
                                                             <input type="hidden" name="id" value="<?= $offerForm->tformid ?>" />
@@ -452,11 +463,13 @@
                                                             </button>
                                                         </form>
                                                     </td>
+                                                    <?php } ?>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </table>
                                     <?php } ?>
                                 </div>
+                                <?php if(!$quoteOnlyClientAccess){ ?>
                                 <div class="tab-pane fade" id="custom-order" role="tabpanel" aria-labelledby="custom-order-tab">
                                     <table class="table table-bordered">
                                         <tbody>
@@ -681,6 +694,7 @@
                                         </tbody>
                                     </table>
                                 </div>
+                                <?php } ?>
                             </div>
                         </div>
 

@@ -577,6 +577,20 @@ function isLoggedIn(){
     return (isset($_SESSION['user_id'])) ? true: false;
 }
 
+function canPrepareQuote($user){
+    if (!$user) {
+        return false;
+    }
+    if ((string)($user->type ?? '') !== '0') {
+        return true;
+    }
+    return isset($user->permissions->quote) && (string)$user->permissions->quote === '1';
+}
+
+function isQuoteOnlyUser($user){
+    return $user && (string)($user->type ?? '') === '0' && canPrepareQuote($user);
+}
+
 function pasifmi($name){
     global $db;
     $sorgu = $db->prepare("SELECT COUNT(*) FROM users WHERE name = ? AND is_passive = '1'");
