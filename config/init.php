@@ -46,7 +46,7 @@
 
         $userPermissionKeys = [
             'buying_price','factory','quote','order','editing','transaction','stock_flow','selling_price',
-            'total_view','visit','shipment','piece','pallet','alkop','office','vehicle'
+            'total_view','visit','shipment','piece','pallet','alkop','office','vehicle','count_report'
         ];
         $userPermissionValues = explode(",", (string) ($user->permissions ?? ''));
         $userPermissionValues = array_pad($userPermissionValues, count($userPermissionKeys), '0');

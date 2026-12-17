@@ -102,6 +102,12 @@
 
                             <?php } ?>
 
+                            <?php if($user->permissions->count_report == '1'){?>
+
+                                <a class="dropdown-item" href="/count-report"><b>SAYIM RAPORU</b></a>
+
+                            <?php } ?>
+
                             <?php if($user->type == '2' || $user->type == '1' || $user->type == '3'){?>
 
                                 <a class="dropdown-item" href="/categories"><b>KATEGORİLER</b></a>

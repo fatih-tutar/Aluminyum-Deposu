@@ -34,7 +34,7 @@
 			$ikametgah_belgesi = guvenlik($profil['residence_certificate']);
 			$saglik_raporu = guvenlik($profil['health_report']);
 			$hireDate = guvenlik($profil['hire_date']);
-			$profil_yetkileri_arrayi = explode(",", $profil_yetkiler);
+			$profil_yetkileri_arrayi = array_pad(explode(",", $profil_yetkiler), 17, '0');
 
 		}
 
@@ -232,7 +232,7 @@
 		
 		if (isset($_POST['yetkileriguncelle'])) {
 
-			$kullanici_yetkileri = '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0';
+			$kullanici_yetkileri = '0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0';
 
 			$kullanici_yetkileri_arrayi = explode(",", $kullanici_yetkileri);
 
@@ -267,6 +267,8 @@
 			if(isset($_POST['ofisyetki'])){ $kullanici_yetkileri_arrayi[14] = 1; }
 
             if(isset($_POST['aracyetki'])){ $kullanici_yetkileri_arrayi[15] = 1; }
+
+            if(isset($_POST['sayimraporu'])){ $kullanici_yetkileri_arrayi[16] = 1; }
 
 			$kullanici_yetkileri = implode(",", $kullanici_yetkileri_arrayi);
 
@@ -603,10 +605,14 @@
                         <div class="col-md-2 col-4">
                             <div class="form-group">
                                 <input type="checkbox" id="aracCheckbox" name="aracyetki" <?= $profil_yetkileri_arrayi[15] == '1' ? 'checked' : '' ?>>
-                                <label for="ziyaretCheckbox">Araçlar</label>
+                                <label for="aracCheckbox">Araçlar</label>
                             </div>
                         </div>
                         <div class="col-md-2 col-4">
+                            <div class="form-group">
+                                <input type="checkbox" id="sayimRaporuCheckbox" name="sayimraporu" <?= $profil_yetkileri_arrayi[16] == '1' ? 'checked' : '' ?>>
+                                <label for="sayimRaporuCheckbox">Sayım Raporu</label>
+                            </div>
                         </div>
                         <div class="col-md-2 col-4">
                         </div>
